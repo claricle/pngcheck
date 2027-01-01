@@ -95,27 +95,27 @@ jobs:
       run: |
         cmake --preset Debug \
           -DCMAKE_OSX_ARCHITECTURES=${{ matrix.runner == 'macos-15-intel' && 'x86_64' || 'arm64' }}
-        cmake --build build --preset Debug
+        cmake --build --preset Debug
 
     - name: Build with CMake (Ubuntu)
       if: matrix.os == 'ubuntu'
       run: |
         cmake --preset Debug
-        cmake --build build --preset Debug
+        cmake --build --preset Debug
 
     - name: Build with CMake (Windows MSVC)
       if: matrix.os == 'windows'
       run: |
         $arch = if ("${{ matrix.runner }}" -eq "windows-11-arm") { "ARM64" } else { "x64" }
         cmake --preset Debug -A $arch -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
-        cmake --build build --preset Debug
+        cmake --build --preset Debug
 
     - name: Build with CMake (Windows MSYS2)
       if: matrix.os == 'windows-msys2'
       shell: msys2 {0}
       run: |
         cmake --preset Debug -G "MSYS Makefiles"
-        cmake --build build --preset Debug
+        cmake --build --preset Debug
 
     # Test that the executable works
     - name: Test executable (MSYS2)
@@ -245,20 +245,20 @@ jobs:
       run: |
         cmake --preset Debug \
           -DCMAKE_OSX_ARCHITECTURES=${{ matrix.runner == 'macos-15-intel' && 'x86_64' || 'arm64' }}
-        cmake --build build --preset Debug
+        cmake --build --preset Debug
 
     - name: Build with CMake (Ubuntu)
       if: matrix.os == 'ubuntu'
       run: |
         cmake --preset Debug
-        cmake --build build --preset Debug
+        cmake --build --preset Debug
 
     - name: Build with CMake (Windows MSVC)
       if: matrix.os == 'windows'
       run: |
         $arch = if ("${{ matrix.runner }}" -eq "windows-11-arm") { "ARM64" } else { "x64" }
         cmake --preset Debug -A $arch -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
-        cmake --build build --preset Debug
+        cmake --build --preset Debug
 
     # Setup Ruby for testing
     - name: Setup Ruby 3.4
@@ -282,7 +282,7 @@ jobs:
       env:
         PNGCHECK_EXECUTABLE: ${{ github.workspace }}/build/Debug/pngcheck
       run: |
-        cmake --build build --target test-all --preset Debug
+        cmake --build --preset Debug --target test-all
 
     # TODO: Unable to fix CMake when using the test/bin/pngcheck-test script on Windows
     #   It keeps saying "no such file or directory" when we try to execute the script.
@@ -292,7 +292,7 @@ jobs:
       env:
         PNGCHECK_EXECUTABLE: ${{ github.workspace }}\build\Debug\Debug\pngcheck.exe
       run: |
-        bundle exec ceedling test:all
+        bundle exec ceedling test:all --ruby-replacement
 
     # Upload test reports as artifacts
     - name: Upload test reports
@@ -372,13 +372,13 @@ jobs:
     - name: Build with coverage
       run: |
         cmake --preset Debug
-        cmake --build build --preset Debug
+        cmake --build --preset Debug
 
     # Run tests with coverage analysis
     - name: Run tests with coverage
       continue-on-error: true
       run: |
-        cmake --build build --target test-coverage --preset Debug
+        cmake --build --preset Debug --target test-coverage
 
     # Upload coverage report
     - name: Upload coverage report
