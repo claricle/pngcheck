@@ -15,11 +15,6 @@
     "name": "macos-15-intel"
   },
   {
-    "runner": "macos-15",
-    "os": "macos",
-    "name": "macos-15"
-  },
-  {
     "runner": "windows-2022",
     "os": "windows",
     "name": "windows-2022"
