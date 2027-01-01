@@ -50,7 +50,7 @@ if(TESTING_ENABLED)
     # ceedling clean
     add_custom_target(test-clean
         COMMAND ${CMAKE_COMMAND} -E echo "Cleaning Ceedling artifacts..."
-        COMMAND ${CEEDLING_CMD} clobber || true
+        COMMAND ${CEEDLING_CMD} clobber --ruby-replacement || true
         COMMAND ${CMAKE_COMMAND} -E echo "Cleaning Ceedling build artifacts completed."
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
         COMMENT "Removing Ceedling build artifacts"
@@ -58,7 +58,7 @@ if(TESTING_ENABLED)
 
     # ceedling test:all
     add_custom_target(test-all
-        COMMAND ${CMAKE_COMMAND} -E env "PNGCHECK_EXECUTABLE=$<TARGET_FILE:pngcheck>" ${CEEDLING_CMD} test:all
+        COMMAND ${CMAKE_COMMAND} -E env "PNGCHECK_EXECUTABLE=$<TARGET_FILE:pngcheck>" ${CEEDLING_CMD} test:all --ruby-replacement
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
         DEPENDS pngcheck generate-pngsuite-tests
         COMMENT "Running all unit tests"
@@ -66,7 +66,7 @@ if(TESTING_ENABLED)
 
     # ceedling test:all with verbose output
     add_custom_target(test-verbose
-        COMMAND ${CMAKE_COMMAND} -E env "PNGCHECK_EXECUTABLE=$<TARGET_FILE:pngcheck>" ${CEEDLING_CMD} test:all --verbosity=obnoxious
+        COMMAND ${CMAKE_COMMAND} -E env "PNGCHECK_EXECUTABLE=$<TARGET_FILE:pngcheck>" ${CEEDLING_CMD} test:all --verbosity=obnoxious --ruby-replacement
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
         DEPENDS pngcheck generate-pngsuite-tests
         COMMENT "Running all unit tests with verbose output"
@@ -78,7 +78,7 @@ if(TESTING_ENABLED)
     # ceedling gcov:all for coverage report
     if(GCOVR_EXECUTABLE)
         add_custom_target(test-coverage
-            COMMAND ${CMAKE_COMMAND} -E env "PNGCHECK_EXECUTABLE=$<TARGET_FILE:pngcheck>" ${CEEDLING_CMD} gcov:all
+            COMMAND ${CMAKE_COMMAND} -E env "PNGCHECK_EXECUTABLE=$<TARGET_FILE:pngcheck>" ${CEEDLING_CMD} gcov:all --ruby-replacement
             COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_SOURCE_DIR}/build/artifacts/gcov
             COMMAND ${GCOVR_EXECUTABLE} -r ${CMAKE_SOURCE_DIR} --html --html-details -o ${CMAKE_SOURCE_DIR}/build/artifacts/gcov/index.html
             WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
@@ -89,7 +89,7 @@ if(TESTING_ENABLED)
         # Fallback target that provides helpful error message
         add_custom_target(test-coverage
             COMMAND ${CMAKE_COMMAND} -E echo "ERROR: gcovr not found. Install with: pip install gcovr"
-            COMMAND ${CMAKE_COMMAND} -E echo "Alternative: Run '${CEEDLING_CMD} gcov:all' directly for basic coverage"
+            COMMAND ${CMAKE_COMMAND} -E echo "Alternative: Run '${CEEDLING_CMD} gcov:all --ruby-replacement' directly for basic coverage"
             COMMAND ${CMAKE_COMMAND} -E false
             COMMENT "Coverage analysis requires gcovr"
         )
@@ -97,7 +97,7 @@ if(TESTING_ENABLED)
 
     # Individual test targets
     add_custom_target(test-pngcheck-suite
-        COMMAND ${CMAKE_COMMAND} -E env "PNGCHECK_EXECUTABLE=$<TARGET_FILE:pngcheck>" ${CEEDLING_CMD} test:test_pngcheck_suite
+        COMMAND ${CMAKE_COMMAND} -E env "PNGCHECK_EXECUTABLE=$<TARGET_FILE:pngcheck>" ${CEEDLING_CMD} test:test_pngcheck_suite --ruby-replacement
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
         DEPENDS pngcheck generate-pngsuite-tests
         COMMENT "Running pngcheck suite tests"
