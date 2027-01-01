@@ -82,7 +82,7 @@ jobs:
         PNGSUITE_PATH: test/fixtures/pngsuite
         EXPECTATIONS_PATH: expectations
       run: |
-        bundle exec ceedling test:all
+        bundle exec ceedling test:all --ruby-replacement
 
     - name: List out all files in directory
       shell: bash
