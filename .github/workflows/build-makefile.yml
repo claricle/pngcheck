@@ -59,11 +59,11 @@ jobs:
       run: |
         ./pngcheck -h
 
-    # Setup Ruby 3.4 for Ceedling
-    - name: Setup Ruby 3.4
+    # Setup Ruby 4.1 for Ceedling
+    - name: Setup Ruby 4.1
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: '3.4'
+        ruby-version: "4.1"
         bundler-cache: true
 
     # Cache PNG suite test files

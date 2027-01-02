@@ -261,10 +261,10 @@ jobs:
         cmake --build --preset Debug
 
     # Setup Ruby for testing
-    - name: Setup Ruby 3.4
+    - name: Setup Ruby 4.1
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: '3.4'
+        ruby-version: "4.1"
         bundler-cache: true
 
     # Cache PNG suite test files
@@ -347,11 +347,11 @@ jobs:
         sudo apt-get update
         sudo apt-get install -y cmake build-essential zlib1g-dev
 
-    # Setup Ruby 3.4 for Ceedling
-    - name: Setup Ruby 3.4
+    # Setup Ruby 4.1 for Ceedling
+    - name: Setup Ruby 4.1
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: '3.4'
+        ruby-version: "4.1"
         bundler-cache: true
 
     # Install gcovr for coverage reporting
